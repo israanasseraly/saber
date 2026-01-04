@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظام إدارة الشهادات</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <p class="header-text">
+    هذا منتج مجاني من مكتبة المعلمين والعلوم والتقنية للجميع
+  </p>
+
+  <div class="logos-box">
+    <div class="logo-card">
+      <img src="logo1.png" alt="مكتبة المعلمين">
+      <a href="https://sabir5-1-1.com/" target="_blank" class="header-btn">
+        اضغط لمشاهدة أحدث منتجاتنا
+      </a>
+    </div>
+
+    <div class="logo-card">
+      <img src="logo2.png" alt="العلوم والتقنية">
+      <a href="https://sabir511.com/" target="_blank" class="header-btn">
+        اضغط لمشاهدة أحدث منتجاتنا
+      </a>
+    </div>
+  </div>
+</div>
+
+<h2>📝 إدخال بيانات الشهادة</h2>
+<p>املأ البيانات التالية لإنشاء الشهادة</p>
+
+<form id="certForm">
+  <input type="text" id="اسم_الطالب" placeholder="اسم الطالب" required>
+  <input type="text" id="اسم_المعلم" placeholder="اسم المعلم" required>
+  <input type="text" id="المادة" placeholder="اسم المادة" required>
+  <input type="text" id="اسم_المدرسة" placeholder="اسم المدرسة" required>
+  <input type="text" id="اسم_المدير" placeholder="اسم مدير المدرسة" required>
+
+  <select id="الفصل_الدراسي" required>
+    <option value="">اختر الفصل الدراسي</option>
+    <option>الأول</option>
+    <option>الثاني</option>
+  </select>
+
+<label>نوع المعلم</label>
+<select id="issuerGender" required>
+  <option value="">— اختر —</option>
+  <option value="male">معلم</option>
+  <option value="female">معلمة</option>
+</select>
+
+<label>نوع الطالب</label>
+<select id="studentGender" required>
+  <option value="">— اختر —</option>
+  <option value="male">طالب</option>
+  <option value="female">طالبة</option>
+</select>
+
+  <button type="submit">إنشاء الشهادة ✨</button>
+</form>
+
+<div class="preview-box" id="previewBox" style="display:none">
+  <iframe id="previewFrame"></iframe>
+</div>
+
+<footer class="footer">
+  © 2026 مكتبة المعلمين - العلوم والتقنية للجميع. جميع الحقوق محفوظة.
+</footer>
+
+<div id="result" style="display:none"></div>
+
+<script src="script.js"></script>
+
+<div id="loadingOverlay">
+  <div class="loaderBox">
+    <div class="loader"></div>
+  ⏳ جاري تجهيز شهادتك…
+  <small>قد يستغرق بضع ثواني</small>
+</div>
+</div>
+<div id="successModal" class="modal">
+  <div class="modal-box">
+    <div class="icon">✅</div>
+    <h3>تم إنشاء الشهادة بنجاح!</h3>
+
+    <p id="fileName"></p>
+
+    <a id="pdfBtn" class="btn green" target="_blank">تحميل الشهادة (PDF)</a>
+    <a id="driveBtn" class="btn dark" target="_blank">عرض على Google Drive</a>
+
+    <button class="btn gray" onclick="location.href='index.html'">
+      إنشاء شهادة جديدة
+    </button>
+  </div>
+</div>
+
+</body>
+</html>
